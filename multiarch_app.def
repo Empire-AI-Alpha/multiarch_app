@@ -1,0 +1,14 @@
+Bootstrap: docker
+From: nvcr.io/nvidia/pytorch:26.10-py3
+
+%post
+    set -e
+    export PYTHONNOUSERSITE=1
+    pip install --no-cache-dir lightning
+
+%environment
+    export LC_ALL=C.UTF-8
+    export PYTHONNOUSERSITE=1
+
+%test
+    python3 -c "import platform, torch, lightning; print(platform.machine(), torch.__version__, lightning.__version__)"
